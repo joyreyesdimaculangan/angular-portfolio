@@ -1,0 +1,64 @@
+<div class="project-card" (click)="onProjectClick()">
+  @if (project.imageUrl) {
+    <div class="project-image">
+      <img [src]="project.imageUrl" [alt]="project.title">
+      <div class="project-overlay">
+        <div class="project-status" [class]="'status-' + project.status.toLowerCase().replace(' ', '-')">
+          {{ project.status }}
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="project-content">
+    <div class="project-header">
+      <h3 class="project-title">{{ project.title }}</h3>
+      @if (project.featured) {
+        <div class="project-featured">
+          <span class="featured-badge">Featured</span>
+        </div>
+      }
+    </div>
+
+    <p class="project-description">
+      {{ showFullDescription ? project.description : project.shortDescription }}
+    </p>
+
+    <div class="project-technologies">
+      @for (tech of project.technologies; track tech) {
+        <span class="tech-tag">{{ tech }}</span>
+      }
+    </div>
+
+    <div class="project-date">
+      <span class="completed-date">
+        Completed: {{ project.completedDate | date:'MMM yyyy' }}
+      </span>
+    </div>
+
+    @if (project.demoUrl || project.githubUrl) {
+      <div class="project-actions">
+        @if (project.demoUrl) {
+          <button 
+            class="btn btn-demo" 
+            (click)="onDemoClick($event)"
+            type="button"
+          >
+            <i class="fas fa-external-link-alt"></i>
+            Live Demo
+          </button>
+        }
+        @if (project.githubUrl) {
+          <button 
+            class="btn btn-github" 
+            (click)="onGithubClick($event)"
+            type="button"
+          >
+            <i class="fab fa-github"></i>
+            GitHub
+          </button>
+        }
+      </div>
+    }
+  </div>
+</div>

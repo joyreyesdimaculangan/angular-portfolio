@@ -1,0 +1,20 @@
+<div class="skill-badge" [class]="levelClass">
+  <div class="skill-content">
+    <span class="skill-name">{{ skill.name }}</span>
+    @if (showLevel || showExperience) {
+      <div class="skill-meta">
+        @if (showLevel) {
+          <span class="skill-level">{{ skill.level }}</span>
+        }
+        @if (showExperience && skill.yearsOfExperience) {
+          <span class="skill-experience">
+            {{ experienceText }}
+          </span>
+        }
+      </div>
+    }
+  </div>
+  <div class="skill-category-indicator">
+    {{ skill.category }}
+  </div>
+</div>

@@ -1,0 +1,162 @@
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin: 0.25rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .skill-content {
+    flex: 1;
+
+    .skill-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1f2937;
+      display: block;
+    }
+
+    .skill-meta {
+      margin-top: 0.25rem;
+      display: flex;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+
+      .skill-level {
+        color: #6b7280;
+        font-weight: 500;
+      }
+
+      .skill-experience {
+        color: #9ca3af;
+        font-style: italic;
+      }
+    }
+  }
+
+  .skill-category-indicator {
+    font-size: 0.7rem;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover .skill-category-indicator {
+    opacity: 1;
+  }
+
+  // Level-based styling
+  &.level-beginner {
+    &::before {
+      background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+    }
+  }
+
+  &.level-intermediate {
+    &::before {
+      background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+    }
+  }
+
+  &.level-advanced {
+    &::before {
+      background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+    }
+  }
+
+  &.level-expert {
+    &::before {
+      background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 100%);
+    }
+    
+    .skill-content .skill-name {
+      color: #7c3aed;
+      font-weight: 700;
+    }
+
+    &::after {
+      content: '⭐';
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .skill-badge {
+    padding: 0.5rem 0.75rem;
+    margin: 0.125rem;
+
+    .skill-content {
+      .skill-name {
+        font-size: 0.85rem;
+      }
+
+      .skill-meta {
+        font-size: 0.7rem;
+      }
+    }
+
+    .skill-category-indicator {
+      display: none;
+    }
+  }
+}
+
+// Dark theme support
+@media (prefers-color-scheme: dark) {
+  .skill-badge {
+    background-color: #1f2937;
+    color: #f9fafb;
+
+    .skill-content {
+      .skill-name {
+        color: #f9fafb;
+      }
+
+      .skill-meta {
+        .skill-level {
+          color: #d1d5db;
+        }
+
+        .skill-experience {
+          color: #9ca3af;
+        }
+      }
+    }
+
+    .skill-category-indicator {
+      color: #9ca3af;
+    }
+
+    &.level-expert .skill-content .skill-name {
+      color: #a78bfa;
+    }
+  }
+}

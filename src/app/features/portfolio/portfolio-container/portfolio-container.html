@@ -1,0 +1,143 @@
+<div class="portfolio-container">
+  <!-- Loading state -->
+  @if (isLoading()) {
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Loading portfolio data...</p>
+    </div>
+  }
+
+  <!-- Main content -->
+  @if (!isLoading()) {
+    <div class="portfolio-content">
+      
+      <!-- Hero section with personal info -->
+      @if (personalInfo(); as info) {
+        <section class="hero-section">
+          <div class="hero-content">
+            <div class="hero-text">
+              <h1 class="hero-title">{{ info.name }}</h1>
+              <p class="hero-subtitle">{{ info.title }}</p>
+              <p class="hero-bio">{{ info.bio }}</p>
+              
+              <div class="hero-contact">
+                <a [href]="'mailto:' + info.email" class="contact-link">
+                  <i class="fas fa-envelope"></i>
+                  {{ info.email }}
+                </a>
+                <span class="contact-location">
+                  <i class="fas fa-map-marker-alt"></i>
+                  {{ info.location }}
+                </span>
+              </div>
+
+              <div class="social-links">
+                @for (link of info.socialLinks; track link.platform) {
+                  <a 
+                    [href]="link.url" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="social-link"
+                  >
+                    <i [class]="link.icon"></i>
+                    {{ link.platform }}
+                  </a>
+                }
+              </div>
+            </div>
+            
+            @if (info.profileImage) {
+              <div class="hero-image">
+                <img [src]="info.profileImage" [alt]="info.name + ' Profile Photo'">
+              </div>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- Skills section -->
+      <section class="skills-section">
+        <h2 class="section-title">Technical Skills</h2>
+        
+        <!-- Skill category filter -->
+        <div class="skill-filters">
+          <button 
+            class="filter-btn"
+            [class.active]="selectedSkillCategory() === 'all'"
+            (click)="onSkillCategoryFilter('all')"
+          >
+            All Skills
+          </button>
+          @for (category of [SkillCategory.FRONTEND, SkillCategory.BACKEND, SkillCategory.DATABASE, SkillCategory.DEVOPS, SkillCategory.TOOLS]; track category) {
+            <button 
+              class="filter-btn"
+              [class.active]="selectedSkillCategory() === category"
+              (click)="onSkillCategoryFilter(category)"
+            >
+              {{ category }}
+            </button>
+          }
+        </div>
+
+        <div class="skills-grid">
+          @for (skill of getFilteredSkills(); track trackBySkill($index, skill)) {
+            <app-skill-badge 
+              [skill]="skill"
+              [showLevel]="true"
+              [showExperience]="true"
+            ></app-skill-badge>
+          }
+        </div>
+      </section>
+
+      <!-- Featured projects section -->
+      @if (featuredProjects().length > 0) {
+        <section class="projects-section">
+          <h2 class="section-title">Featured Projects</h2>
+          
+          <div class="projects-grid">
+            @for (project of featuredProjects(); track trackByProject($index, project)) {
+              <app-project-card
+                [project]="project"
+                [showFullDescription]="false"
+                (projectClick)="onProjectClick($event)"
+                (demoClick)="onDemoClick($event)"
+                (githubClick)="onGithubClick($event)"
+              ></app-project-card>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- Contact section -->
+      <section class="contact-section">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-info-grid">
+          <div class="contact-details">
+            <div class="contact-row">
+              <span class="contact-label"><i class="fas fa-envelope"></i> Email:</span>
+              <a href="mailto:joy.dimaculangan@example.com">joy.dimaculangan@example.com</a>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label"><i class="fas fa-phone"></i> Phone:</span>
+              <span>+1 (555) 123-4567</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label"><i class="fas fa-map-marker-alt"></i> Location:</span>
+              <span>San Francisco, CA</span>
+            </div>
+          </div>
+          <div class="contact-social">
+            <a href="https://linkedin.com/in/joydimaculangan" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/joydimaculangan" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://twitter.com/joydimaculangan" target="_blank" rel="noopener"><i class="fab fa-twitter"></i> Twitter</a>
+          </div>
+        </div>
+        <div class="contact-link">
+          <a routerLink="/contact" class="btn btn-contact">Send a Message</a>
+        </div>
+      </section>
+
+    </div>
+  }
+</div>
